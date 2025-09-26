@@ -1,0 +1,49 @@
+import random 
+
+question1 = "Quel sport j'ai joué le plus au secondaire? "
+question2 = "Quelle est ma couleur préférée? "
+question3 = "Quel est mon jeu préféré? "
+question4 = "Astérix ou Tintin? "
+question5 = "Crimp ou pinch? "
+question6 = "Quel est le nom de famille de ma mère? "
+
+questions = {
+    question1 : "Volleyball",
+    question2 : "Orange",
+    question3 : "Hogwarts Legacy",
+    question4 : "Astérix",
+    question5 : "Crimp", 
+    question6 : "Genest"
+}
+
+
+def play_quiz_game(): 
+    tries = 3
+    points = 0
+    while tries > 0 and len(questions) > 0: 
+        keys_list = list(questions.keys())
+        question = random.choice(keys_list)
+        answer = input(question)
+        if answer == questions[question]: 
+            points += 1 
+            del questions[question]  #enlever la question (et sa reponse) du dictionary
+        else:
+            tries -= 1 
+            if tries > 1 : 
+                print("Oh Oh! You have " + str(tries) + " tries left.")
+            if tries == 1 : 
+                print("Oh Oh! You have " + str(tries) + " try left.")
+            del questions[question]  #enlever la question (et sa reponse) du dictionary
+                  
+    if tries == 0 : 
+        print("You lost :(")
+    if tries > 0 and len(questions) == 0 :
+        print("You won with " + str(points) + " points!")
+
+play_quiz_game()
+
+
+    
+        
+
+
